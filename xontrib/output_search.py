@@ -2,6 +2,7 @@
 
 import re, subprocess
 from tokenize_output.tokenize_output import tokenize_output
+from xonsh.completers.tools import contextual_command_completer, non_exclusive_completer
 
 def _known_term():
     env = __xonsh__.env
@@ -74,8 +75,20 @@ def _xontrib_output_search_completer(prefix, line, begidx, endidx, ctx):
             return (tokens, len(prefix))
 
 
+@non_exclusive_completer
+@contextual_command_completer
+def _complete_output_argument(command):
+    """Suggest output tokens after the usual argument completers."""
+    prev = __xonsh__.xontrib_output_search_previous_output
+    if not command.arg_index or not command.prefix or not prev:
+        return
+    tokens = tokenize_output(text=prev['output'], text_cmd=prev['cmd'], substring=command.prefix)
+    return {token for token in tokens if token.startswith(command.prefix)}
+
+
 __xonsh__.completers['xontrib_output_search'] = _xontrib_output_search_completer
 __xonsh__.completers.move_to_end('xontrib_output_search', last=False)
+__xonsh__.completers['xontrib_output_search_tab'] = _complete_output_argument
 
 def _konsole_current_session_contents():
     if _known_term() != 'konsole':
