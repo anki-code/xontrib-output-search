@@ -41,6 +41,7 @@ xontrib load output_search  # add this to ~/.xonshrc
 ```
 
 After loading you can select tokens from latest not empty output:
+* Any OS: Type the start of an argument and press <kbd>Tab</kbd>. For example, if the output contains `d1d1f32g3`, `docker rm d1` + <kbd>Tab</kbd> can complete the ID. Existing exclusive completers take priority. This search is case-sensitive and skips command names and empty arguments.
 * Windows/Linux: Press <kbd>Alt</kbd> + <kbd>f</kbd> hotkeys after getting the output of the previous command.
 * Mac: Press <kbd>Control</kbd> + <kbd>f</kbd> hotkeys after getting the output of the previous command.
 * Any OS: Type `f__` or `f__<beginning of the word you want>` and press <kbd>Tab</kbd>.
